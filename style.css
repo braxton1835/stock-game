@@ -1,0 +1,67 @@
+/* Type: Libre Franklin descends from Franklin Gothic, the face of US newspaper financial pages.
+   Barlow Condensed carries the numbers and labels, so long values fit in narrow tiles.
+   Colour: the page itself stays neutral. All colour comes from the game's three signals. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#171717);--ink:light-dark(#141414,#ededed);--mute:light-dark(#555555,#a8a8a8);
+--rule:light-dark(#dcdcdc,#333333);--empty:light-dark(#f3f3f3,#202020);
+--hit:#1d8348;--near:#f0b429;--miss:light-dark(#d6d6d6,#3d3d3d);--missink:light-dark(#2b2b2b,#e4e4e4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+header{max-width:720px;margin:auto;padding:22px 16px 0;display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+h1{margin:0;font:700 clamp(38px,8vw,52px)/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);font-size:14px}
+main{max-width:720px;margin:auto;padding:14px 16px 16px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 0;border-block:2px solid var(--ink);margin-bottom:16px}
+.mode{font-weight:600}
+.mode small{font-weight:400;color:var(--mute);margin-left:6px;font-size:14px}
+button{font:600 15px "Libre Franklin",Arial,sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--near);outline-offset:2px}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:14px}
+.clue{display:grid;gap:6px;justify-items:center;width:112px}
+.clue canvas{width:112px;height:112px;background:#fff;border:2px solid var(--ink);border-radius:2px;image-rendering:pixelated}
+.clue span{font-size:13px;color:var(--mute);text-align:center;line-height:1.3}
+.box{position:relative}
+.find label{display:block;font-weight:600;margin-bottom:6px}
+.find small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+#q{width:100%;font:17px "Libre Franklin",Arial,sans-serif;min-height:50px;padding:0 14px;border-radius:4px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+#q:disabled{opacity:.45}
+#list{position:absolute;z-index:5;left:0;right:0;top:100%;margin:0;padding:0;list-style:none;background:var(--bg);border:2px solid var(--ink);border-top:0;max-height:300px;overflow:auto}
+#list li{padding:11px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--rule)}
+#list li[aria-selected=true],#list li:hover{background:var(--empty)}
+#list li span{color:var(--mute);font:600 16px "Barlow Condensed",sans-serif}
+#list:empty{display:none}
+.msg{min-height:22px;color:var(--mute);font-size:14px;margin:0 0 6px}
+.board{display:grid;gap:5px}
+.row{display:grid;grid-template-columns:1.25fr repeat(5,minmax(0,1fr));gap:5px}
+.head div{font-size:13px;font-weight:600;color:var(--mute);text-align:center}
+.head div:first-child{text-align:start}
+.tile{border-radius:3px;min-height:60px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--empty);line-height:1.1}
+.tile .v{font:600 18px "Barlow Condensed","Arial Narrow",sans-serif}
+.tile .a{font-size:16px;line-height:1;margin-top:3px}
+.tile.co{align-items:flex-start;text-align:start;background:none;border-left:4px solid var(--rule);border-radius:0;padding-inline:9px}
+.tile.co .v{font-size:19px}
+.tile.co small{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.hit{background:var(--hit);color:#fff}.near{background:var(--near);color:#1f1500}.miss{background:var(--miss);color:var(--missink)}
+.win .tile.co{border-left-color:var(--hit)}
+.new .tile{animation:in .2s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.new .tile{animation:none}}
+.end{margin-top:22px;padding-top:16px;border-top:2px solid var(--ink)}
+.end h2{margin:0 0 10px;font:700 clamp(28px,6vw,38px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px 16px;margin:0 0 14px}
+.facts div{display:grid}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:0;font:600 19px "Barlow Condensed",sans-serif}
+.end p{margin:0 0 14px;max-width:62ch}
+pre{font-size:18px;line-height:1.3;margin:0 0 14px;white-space:pre}
+details{margin-top:26px;border-top:1px solid var(--rule);padding-top:12px}
+summary{font-weight:600;cursor:pointer;min-height:32px}
+.rules{margin:8px 0 0;padding:0;list-style:none;font-size:15px}
+.rules li{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:7px 0}
+.chip{width:20px;height:20px;border-radius:3px;margin-top:2px}
+footer{max-width:720px;margin:auto;padding:8px 16px 32px;color:var(--mute);font-size:13px}
+@media(max-width:520px){.row{grid-template-columns:1.1fr repeat(5,minmax(0,1fr));gap:4px}.tile{min-height:54px;padding:5px 1px}.tile .v{font-size:16px}.tile.co{padding-inline:6px;border-left-width:3px}.tile.co .v{font-size:17px}.tile.co small{font-size:11px}.head div{font-size:12px}
+.top{grid-template-columns:1fr;justify-items:center}.top .find{width:100%}}
