@@ -125,7 +125,7 @@ q.addEventListener("keydown",e=>{
   if(e.key==="ArrowDown"&&hits.length){sel=(sel+1)%hits.length;drawList();e.preventDefault()}
   else if(e.key==="ArrowUp"&&hits.length){sel=(sel-1+hits.length)%hits.length;drawList();e.preventDefault()}
   else if(e.key==="Escape"){hits=[];drawList()}
-  else if(e.key==="Enter"){e.preventDefault();if(hits[sel])guess(hits[sel].t);else msg.textContent=q.value.trim()?"That one isn't in the game yet. Pick a name from the list; this version has 50 companies.":""}
+  else if(e.key==="Enter"){e.preventDefault();if(hits[sel])guess(hits[sel].t);else msg.textContent=q.value.trim()?`That one isn't in the game. Pick a name from the list; the game has the ${CO.length} companies in the S&P 500.`:""}
 });
 list.addEventListener("click",e=>{const li=e.target.closest("li");if(li)guess(li.dataset.t)});
 document.addEventListener("click",e=>{if(!e.target.closest(".find")){hits=[];drawList()}});
@@ -137,8 +137,8 @@ $("practice").onclick=()=>{let t;do t=CO[Math.floor(Math.random()*CO.length)].t;
 $("daily").onclick=()=>{loadDaily();msg.textContent="";render()};
 
 // Boot
-$("dataDate").textContent=`Figures from ${DATA_AS_OF}`;
-$("foot").textContent=`Test version with ${CO.length} companies. The market cap, P/E and yield figures are rough ${DATA_AS_OF.split(",")[0]} numbers, written down on ${COMPILED} and not yet checked against a market data source. Logos come from Simple Icons and belong to their companies. This is a game, not investment advice.`;
+$("dataDate").textContent=`Prices as of the ${DATA_AS_OF} close`;
+$("foot").textContent=`${CO.length} companies. Market cap, P/E and yield use prices from the ${DATA_AS_OF} close and are not updated live. ${window.GAME_DATA.source||""} Collected ${COMPILED}. P/E uses the last 12 months of earnings; "loss" means the company lost money. Logos come from Simple Icons and belong to their companies. This is a game, not investment advice.`;
 function start(d){loadDaily();if(d&&d.mode==="practice"&&BY[d.practice]){st={...st,mode:"practice",practice:d.practice,guesses:(d.guesses||[]).filter(t=>BY[t])}}render()}
 window.claude?.hot?.snapshot?.(()=>({mode:st.mode,practice:st.practice,guesses:st.guesses}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
