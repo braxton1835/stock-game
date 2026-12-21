@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mystery Ticker</title>
+<meta name="claude:search" content="A daily stock guessing game prototype: guess the mystery US company in six tries. Each guess is compared on sector, market cap, P/E ratio, dividend yield and headquarters, with coloured tiles, higher/lower arrows and a pixelated logo that sharpens after each wrong guess. Puzzle-style game like a daily word game, but for stocks, with a shareable emoji grid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Mystery Ticker</h1>
+  <p id="dataDate">Figures from mid-2025, approximate</p>
+</header>
+<main>
+  <div class="bar">
+    <div class="mode" id="mode">Daily puzzle</div>
+    <div><button id="practice" type="button">Practice round</button> <button id="daily" type="button" hidden>Back to today</button></div>
+  </div>
+  <div class="top">
+    <div class="clue"><canvas id="logo" width="224" height="224" aria-label="Pixelated logo of the mystery company"></canvas><span id="clueTxt"></span></div>
+    <div class="find">
+      <label for="q">Which company is it?</label>
+      <div class="box">
+      <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Name or ticker" role="combobox" aria-controls="list" aria-expanded="false">
+      <ul id="list" role="listbox"></ul>
+      </div>
+      <small id="left">6 guesses. The logo gets clearer after each miss.</small>
+    </div>
+  </div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="board" id="board"></div>
+  <div id="end"></div>
+  <details open>
+    <summary>What the colours and arrows mean</summary>
+    <ul class="rules">
+      <li><span class="chip hit"></span><span>Green: same sector, same state, market cap or P/E within 10%, or yield within 0.25 points.</span></li>
+      <li><span class="chip near"></span><span>Yellow: market cap within 2×, P/E within 35%, yield within 1 point, or HQ in the same US region.</span></li>
+      <li><span class="chip miss"></span><span>Grey: not close. ↑ means the answer's number is higher than yours. On HQ, the arrow points from your company's headquarters toward the answer's.</span></li>
+    </ul>
+  </details>
+</main>
+<footer id="foot"></footer>
+
+<script src="data/companies.js"></script>
+<script src="data/logos.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
