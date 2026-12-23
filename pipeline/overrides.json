@@ -1,0 +1,459 @@
+{
+ "_about": {
+  "names": "Short display names. Without an entry, the name comes from the S&P list with Inc./Corporation trimmed.",
+  "aliases": "Extra search words for autocomplete, space separated, lower case.",
+  "hq": "Headquarters to use instead of Wikipedia's, written 'City, State' or 'City, Country'. Rule used: the principal office in the company's SEC filings, which is what Yahoo shows, except where that is only a legal address. An entry that repeats Wikipedia's city confirms it and silences the Wikipedia vs Yahoo check.",
+  "coords": "Map coordinates [lat, lon] for HQ cities the US cities list doesn't have, or that sit outside the US.",
+  "dividend_basis": "Which dividend to use for the yield. Default is Yahoo's forward rate (the current payout, annualized). 'trailing' uses the last 12 months of payments instead.",
+  "answer_pool": "Daily answers come from the 250 largest companies by market cap. 'add' puts a smaller company in the pool (a famous brand, say); 'remove' takes a large but little-known one out. Every company can still be guessed."
+ },
+ "names": {
+  "AAPL": "Apple",
+  "MSFT": "Microsoft",
+  "NVDA": "Nvidia",
+  "AMZN": "Amazon",
+  "GOOGL": "Alphabet",
+  "META": "Meta Platforms",
+  "TSLA": "Tesla",
+  "BRK.B": "Berkshire Hathaway",
+  "JPM": "JPMorgan Chase",
+  "V": "Visa",
+  "MA": "Mastercard",
+  "WMT": "Walmart",
+  "JNJ": "Johnson & Johnson",
+  "PG": "Procter & Gamble",
+  "KO": "Coca-Cola",
+  "PEP": "PepsiCo",
+  "COST": "Costco",
+  "HD": "Home Depot",
+  "MCD": "McDonald's",
+  "NKE": "Nike",
+  "DIS": "Walt Disney",
+  "NFLX": "Netflix",
+  "XOM": "ExxonMobil",
+  "CVX": "Chevron",
+  "PFE": "Pfizer",
+  "MRK": "Merck",
+  "LLY": "Eli Lilly",
+  "UNH": "UnitedHealth",
+  "ABBV": "AbbVie",
+  "BA": "Boeing",
+  "CAT": "Caterpillar",
+  "GE": "GE Aerospace",
+  "IBM": "IBM",
+  "INTC": "Intel",
+  "AMD": "AMD",
+  "ORCL": "Oracle",
+  "CRM": "Salesforce",
+  "SHW": "Sherwin-Williams",
+  "CSCO": "Cisco",
+  "NEE": "NextEra Energy",
+  "T": "AT&T",
+  "VZ": "Verizon",
+  "BAC": "Bank of America",
+  "AMT": "American Tower",
+  "GS": "Goldman Sachs",
+  "SBUX": "Starbucks",
+  "TGT": "Target",
+  "LMT": "Lockheed Martin",
+  "UPS": "UPS",
+  "F": "Ford",
+  "BF.B": "Brown-Forman",
+  "CB": "Chubb",
+  "EL": "Estée Lauder",
+  "TRV": "Travelers",
+  "HIG": "The Hartford",
+  "KKR": "KKR",
+  "SLB": "SLB",
+  "WTW": "WTW",
+  "FIS": "Fidelity National Information Services (FIS)",
+  "GEHC": "GE HealthCare",
+  "SKYD": "Paramount Skydance",
+  "VMRK": "Vivmark Residential",
+  "SMCI": "Supermicro",
+  "WAB": "Wabtec"
+ },
+ "aliases": {
+  "MSFT": "xbox linkedin",
+  "AMZN": "aws",
+  "GOOGL": "google youtube goog",
+  "META": "facebook instagram",
+  "BRK.B": "buffett berkshire",
+  "JPM": "chase",
+  "WMT": "sams club",
+  "JNJ": "j&j jnj",
+  "PG": "p&g tide",
+  "KO": "coke",
+  "PEP": "pepsi fritolay",
+  "HD": "home depot",
+  "MCD": "mcdonalds",
+  "NKE": "jordan",
+  "DIS": "disney espn",
+  "XOM": "exxon mobil",
+  "LLY": "lilly",
+  "UNH": "optum",
+  "ABBV": "botox",
+  "GE": "general electric",
+  "IBM": "red hat",
+  "AMD": "advanced micro devices",
+  "CRM": "slack",
+  "SHW": "paint",
+  "NEE": "fpl",
+  "T": "att",
+  "BAC": "merrill bofa",
+  "AMT": "reit",
+  "GS": "goldman",
+  "LMT": "lockheed",
+  "UPS": "united parcel service",
+  "F": "ford motor",
+  "SLB": "schlumberger",
+  "WTW": "willis towers watson",
+  "FOXA": "fox news foxa fox",
+  "NWSA": "news corp wall street journal nws",
+  "FIS": "fis",
+  "EL": "estee lauder",
+  "VMRK": "avalonbay",
+  "SMCI": "super micro",
+  "WAB": "westinghouse air brake",
+  "P": "pure storage",
+  "SKYD": "paramount cbs",
+  "MRSH": "marsh mclennan mercer",
+  "FISV": "fiserv clover",
+  "XYZ": "square cash app",
+  "CPAY": "fleetcor",
+  "COR": "amerisourcebergen",
+  "ELV": "anthem",
+  "EXE": "chesapeake",
+  "RTX": "raytheon",
+  "BKNG": "priceline",
+  "FDX": "federal express"
+ },
+ "hq": {
+  "MRK": "Rahway, New Jersey",
+  "NKE": "Beaverton, Oregon",
+  "XOM": "Spring, Texas",
+  "XYZ": "Oakland, California",
+  "NCLH": "Miami, Florida",
+  "KHC": "Pittsburgh, Pennsylvania",
+  "HBAN": "Columbus, Ohio",
+  "AMCR": "Bristol, United Kingdom",
+  "BMY": "Princeton, New Jersey",
+  "CSGP": "Arlington, Virginia",
+  "DVN": "Houston, Texas",
+  "EXE": "Spring, Texas",
+  "KDP": "Frisco, Texas",
+  "MPWR": "West Palm Beach, Florida",
+  "PM": "Stamford, Connecticut",
+  "PSA": "Frisco, Texas",
+  "RTX": "Arlington, Virginia",
+  "XYL": "Washington, D.C.",
+  "MDT": "Dublin, Ireland",
+  "ES": "Hartford, Connecticut",
+  "MRVL": "Santa Clara, California",
+  "STE": "Dublin, Ireland"
+ },
+ "coords": {
+  "Cupertino, CA": [
+   37.32,
+   -122.03
+  ],
+  "Redmond, WA": [
+   47.67,
+   -122.12
+  ],
+  "Santa Clara, CA": [
+   37.35,
+   -121.96
+  ],
+  "Seattle, WA": [
+   47.61,
+   -122.33
+  ],
+  "Mountain View, CA": [
+   37.39,
+   -122.08
+  ],
+  "Menlo Park, CA": [
+   37.45,
+   -122.18
+  ],
+  "Austin, TX": [
+   30.27,
+   -97.74
+  ],
+  "Omaha, NE": [
+   41.26,
+   -95.93
+  ],
+  "New York City, NY": [
+   40.71,
+   -74.01
+  ],
+  "San Francisco, CA": [
+   37.77,
+   -122.42
+  ],
+  "Harrison, NY": [
+   40.97,
+   -73.71
+  ],
+  "Bentonville, AR": [
+   36.37,
+   -94.21
+  ],
+  "New Brunswick, NJ": [
+   40.49,
+   -74.45
+  ],
+  "Cincinnati, OH": [
+   39.1,
+   -84.51
+  ],
+  "Atlanta, GA": [
+   33.75,
+   -84.39
+  ],
+  "Purchase, NY": [
+   41.04,
+   -73.71
+  ],
+  "Issaquah, WA": [
+   47.53,
+   -122.03
+  ],
+  "Chicago, IL": [
+   41.88,
+   -87.63
+  ],
+  "Beaverton, OR": [
+   45.49,
+   -122.8
+  ],
+  "Burbank, CA": [
+   34.18,
+   -118.31
+  ],
+  "Los Gatos, CA": [
+   37.23,
+   -121.96
+  ],
+  "Spring, TX": [
+   30.08,
+   -95.42
+  ],
+  "Houston, TX": [
+   29.76,
+   -95.37
+  ],
+  "Rahway, NJ": [
+   40.61,
+   -74.28
+  ],
+  "Indianapolis, IN": [
+   39.77,
+   -86.16
+  ],
+  "Eden Prairie, MN": [
+   44.85,
+   -93.47
+  ],
+  "North Chicago, IL": [
+   42.33,
+   -87.84
+  ],
+  "Arlington, VA": [
+   38.88,
+   -77.1
+  ],
+  "Irving, TX": [
+   32.81,
+   -96.95
+  ],
+  "Evendale, OH": [
+   39.25,
+   -84.42
+  ],
+  "Armonk, NY": [
+   41.13,
+   -73.71
+  ],
+  "Cleveland, OH": [
+   41.5,
+   -81.69
+  ],
+  "San Jose, CA": [
+   37.34,
+   -121.89
+  ],
+  "Juno Beach, FL": [
+   26.88,
+   -80.05
+  ],
+  "Dallas, TX": [
+   32.78,
+   -96.8
+  ],
+  "Charlotte, NC": [
+   35.23,
+   -80.84
+  ],
+  "Boston, MA": [
+   42.36,
+   -71.06
+  ],
+  "Minneapolis, MN": [
+   44.98,
+   -93.27
+  ],
+  "Bethesda, MD": [
+   38.98,
+   -77.1
+  ],
+  "Sandy Springs, GA": [
+   33.92,
+   -84.38
+  ],
+  "Dearborn, MI": [
+   42.32,
+   -83.18
+  ],
+  "New York, NY": [
+   40.71,
+   -74.01
+  ],
+  "Aventura, FL": [
+   25.96,
+   -80.14
+  ],
+  "Ferguson, MO": [
+   38.74,
+   -90.31
+  ],
+  "Foster City, CA": [
+   37.56,
+   -122.27
+  ],
+  "Golden Valley, MN": [
+   44.99,
+   -93.36
+  ],
+  "Highlands Ranch, CO": [
+   39.55,
+   -104.97
+  ],
+  "Lake Success, NY": [
+   40.77,
+   -73.71
+  ],
+  "Mayfield Village, OH": [
+   41.52,
+   -81.44
+  ],
+  "Paradise, NV": [
+   36.1,
+   -115.15
+  ],
+  "Richfield, MN": [
+   44.88,
+   -93.28
+  ],
+  "Tysons Corner, VA": [
+   38.92,
+   -77.23
+  ],
+  "Upper Macungie Township, PA": [
+   40.57,
+   -75.6
+  ],
+  "West Falls Church, VA": [
+   38.89,
+   -77.19
+  ],
+  "Westlake, TX": [
+   32.99,
+   -97.2
+  ],
+  "Oakland, CA": [
+   37.8,
+   -122.27
+  ],
+  "Miami, FL": [
+   25.77,
+   -80.19
+  ],
+  "Pittsburgh, PA": [
+   40.44,
+   -80.0
+  ],
+  "Columbus, OH": [
+   39.96,
+   -83.0
+  ],
+  "Dublin, IRL": [
+   53.35,
+   -6.26
+  ],
+  "Cork, IRL": [
+   51.9,
+   -8.47
+  ],
+  "Galway, IRL": [
+   53.27,
+   -9.05
+  ],
+  "London, GBR": [
+   51.51,
+   -0.13
+  ],
+  "Guildford, GBR": [
+   51.24,
+   -0.57
+  ],
+  "Bristol, GBR": [
+   51.45,
+   -2.59
+  ],
+  "Worsley, GBR": [
+   53.5,
+   -2.38
+  ],
+  "Hamilton, BMU": [
+   32.29,
+   -64.78
+  ],
+  "Eindhoven, NLD": [
+   51.44,
+   5.47
+  ],
+  "Rotterdam, NLD": [
+   51.92,
+   4.48
+  ],
+  "Schaffhausen, CHE": [
+   47.7,
+   8.63
+  ],
+  "Zurich, CHE": [
+   47.37,
+   8.54
+  ],
+  "Vancouver, CAN": [
+   49.28,
+   -123.12
+  ],
+  "St. Louis, MO": [
+   38.63,
+   -90.2
+  ]
+ },
+ "dividend_basis": {
+  "PGR": {
+   "use": "trailing",
+   "why": "Progressive pays a small regular dividend plus a large one-off payout each year. Yahoo annualizes the one-off, which shows a 6% yield."
+  }
+ },
+ "answer_pool": {
+  "add": [],
+  "remove": []
+ }
+}
