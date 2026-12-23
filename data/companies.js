@@ -9,11 +9,10 @@
 //   country code for companies based abroad), lat, lon (HQ coordinates),
 //   explainer (two sentences shown at the end), aliases (extra search words, space separated).
 //
-// Order matters: the daily answer schedule is a seeded shuffle of this list, so adding, removing
-// or reordering companies changes which company falls on which day.
+// The daily answers are in data/schedule.js, so the order of this list doesn't matter.
 window.GAME_DATA = {
   "asOf": "Dec 18, 2026",
-  "compiled": "Dec 21, 2026",
+  "compiled": "Dec 23, 2026",
   "source": "Prices, earnings and dividends from Yahoo Finance. Company list, sectors and headquarters from Wikipedia.",
   "companies": [
     {"ticker":"A","name":"Agilent Technologies","sector":"Health Care","marketCapB":52.0,"pe":36.0,"dividendYield":0.57,"city":"Santa Clara","state":"CA","lat":37.35,"lon":-121.96,"explainer":"Agilent makes lab instruments, software and chemical supplies used to analyze samples in drug labs, hospitals and food testing. It was spun out of Hewlett-Packard in 1999.","aliases":""},

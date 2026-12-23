@@ -14,14 +14,17 @@ const REG = {Northeast:"CT ME MA NH RI VT NJ NY PA",Midwest:"IL IN MI OH WI IA K
 const regionOf = st => Object.keys(REG).find(k=>REG[k].split(" ").includes(st));
 
 // Daily answer
-// Day number counts local calendar days since launch (puzzle #1 = Dec 21, 2026).
-// A seeded shuffle fixes the order once, so every player gets the same company and
-// no company repeats until all 50 have been used.
-const LAUNCH = [2026,11,21]; // year, month (0-based), day
+// data/schedule.js lists one answer per day (days[0] = puzzle 1), written by the data pipeline and
+// never reshuffled, so a puzzle number always means the same company. Answers come from a pool of
+// the largest companies; every company can still be guessed. Day number counts local calendar days
+// since launch. If the schedule is missing or runs out, fall back to a seeded shuffle of the pool.
+const SCHED = window.GAME_SCHEDULE || {launch:"2026-12-21",pool:CO.map(c=>c.t),days:[]};
+const LAUNCH = SCHED.launch.split("-").map((x,i)=>+x-(i===1?1:0)); // year, month (0-based), day
+const POOL = SCHED.pool.filter(t=>BY[t]);
 function dayNum(d=new Date()){const a=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),b=Date.UTC(...LAUNCH);return Math.floor((a-b)/864e5)}
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const ORDER = (()=>{const a=CO.map(c=>c.t),r=rng(20261221);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})();
-const dailyTicker = n => ORDER[((n%ORDER.length)+ORDER.length)%ORDER.length];
+const ORDER = (()=>{const a=POOL.slice(),r=rng(20261221);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})();
+const dailyTicker = n => BY[SCHED.days[n]] ? SCHED.days[n] : ORDER[((n%ORDER.length)+ORDER.length)%ORDER.length];
 
 // Comparison rules
 // Each returns {k: "hit"|"near"|"miss", a: arrow}. Arrow ↑ = the answer is higher than your guess.
@@ -133,7 +136,7 @@ document.addEventListener("click",e=>{if(!e.target.closest(".find")){hits=[];dra
 function guess(t){if(over()||!BY[t]||st.guesses.includes(t))return;st.guesses.push(t);q.value="";hits=[];drawList();save();render(true);
   msg.textContent="";if(!over())q.focus()}
 
-$("practice").onclick=()=>{let t;do t=CO[Math.floor(Math.random()*CO.length)].t;while(t===st.practice&&CO.length>1);st={...st,mode:"practice",practice:t,guesses:[]};msg.textContent="";render();q.focus()};
+$("practice").onclick=()=>{let t;do t=POOL[Math.floor(Math.random()*POOL.length)];while(t===st.practice&&POOL.length>1);st={...st,mode:"practice",practice:t,guesses:[]};msg.textContent="";render();q.focus()};
 $("daily").onclick=()=>{loadDaily();msg.textContent="";render()};
 
 // Boot
@@ -142,5 +145,5 @@ $("foot").textContent=`${CO.length} companies. Market cap, P/E and yield use pri
 function start(d){loadDaily();if(d&&d.mode==="practice"&&BY[d.practice]){st={...st,mode:"practice",practice:d.practice,guesses:(d.guesses||[]).filter(t=>BY[t])}}render()}
 window.claude?.hot?.snapshot?.(()=>({mode:st.mode,practice:st.practice,guesses:st.guesses}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-window.__mt={CO,ORDER,RULES,dailyTicker,dayNum,BY};
+window.__mt={CO,POOL,ORDER,RULES,dailyTicker,dayNum,BY};
 }

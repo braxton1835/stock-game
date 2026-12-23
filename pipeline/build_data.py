@@ -40,6 +40,8 @@ import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import answer_schedule  # lives next to this file
+
 try:
     from zoneinfo import ZoneInfo
     NEW_YORK = ZoneInfo("America/New_York")
@@ -50,6 +52,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PIPE = ROOT / "pipeline"
 CACHE = PIPE / "cache"  # raw downloads, git-ignored
 OUT = ROOT / "data" / "companies.js"
+SCHEDULE = ROOT / "data" / "schedule.js"
 
 CONSTITUENTS_URL = "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv"
 CITIES_URL = "https://raw.githubusercontent.com/kelvins/US-Cities-Database/main/csv/us_cities.csv"
@@ -100,8 +103,7 @@ HEADER = """// Company data for the game. The game reads window.GAME_DATA.
 //   country code for companies based abroad), lat, lon (HQ coordinates),
 //   explainer (two sentences shown at the end), aliases (extra search words, space separated).
 //
-// Order matters: the daily answer schedule is a seeded shuffle of this list, so adding, removing
-// or reordering companies changes which company falls on which day.
+// The daily answers are in data/schedule.js, so the order of this list doesn't matter.
 """
 
 
@@ -470,6 +472,9 @@ def main():
     built = dt.date.today()
     fmt = lambda d: d.strftime("%b %-d, %Y") if sys.platform != "win32" else d.strftime("%b %#d, %Y")
 
+    # 5b. The daily answer list (see answer_schedule.py for the rules).
+    schedule_text = answer_schedule.update(SCHEDULE, out, overrides, report)
+
     report.write(PIPE / "check-report.md",
                  f"# Data check, {fmt(built)}\n\nPrices from the {fmt(as_of)} close. {len(out)} companies.")
     print(f"\n{len(out)} companies, prices from {fmt(as_of)}. "
@@ -491,7 +496,8 @@ def main():
     OUT.write_text(HEADER + "window.GAME_DATA = {\n"
                    + "".join(f"  {json.dumps(k)}: {json.dumps(v)},\n" for k, v in meta.items())
                    + '  "companies": [\n' + body + "\n  ]\n};\n")
-    print(f"Wrote {OUT.relative_to(ROOT)}")
+    SCHEDULE.write_text(schedule_text)
+    print(f"Wrote {OUT.relative_to(ROOT)} and {SCHEDULE.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

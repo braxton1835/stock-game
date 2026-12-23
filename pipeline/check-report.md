@@ -1,4 +1,4 @@
-# Data check, Dec 21, 2026
+# Data check, Dec 23, 2026
 
 Prices from the Dec 18, 2026 close. 500 companies.
 

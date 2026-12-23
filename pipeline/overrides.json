@@ -4,7 +4,8 @@
   "aliases": "Extra search words for autocomplete, space separated, lower case.",
   "hq": "Headquarters to use instead of Wikipedia's, written 'City, State' or 'City, Country'. Rule used: the principal office in the company's SEC filings, which is what Yahoo shows, except where that is only a legal address. An entry that repeats Wikipedia's city confirms it and silences the Wikipedia vs Yahoo check.",
   "coords": "Map coordinates [lat, lon] for HQ cities the US cities list doesn't have, or that sit outside the US.",
-  "dividend_basis": "Which dividend to use for the yield. Default is Yahoo's forward rate (the current payout, annualized). 'trailing' uses the last 12 months of payments instead."
+  "dividend_basis": "Which dividend to use for the yield. Default is Yahoo's forward rate (the current payout, annualized). 'trailing' uses the last 12 months of payments instead.",
+  "answer_pool": "Daily answers come from the 250 largest companies by market cap. 'add' puts a smaller company in the pool (a famous brand, say); 'remove' takes a large but little-known one out. Every company can still be guessed."
  },
  "names": {
   "AAPL": "Apple",
@@ -450,5 +451,9 @@
    "use": "trailing",
    "why": "Progressive pays a small regular dividend plus a large one-off payout each year. Yahoo annualizes the one-off, which shows a 6% yield."
   }
+ },
+ "answer_pool": {
+  "add": [],
+  "remove": []
  }
 }
